@@ -15,7 +15,7 @@
 
 在学术圈，prompt 工程正在成为一种"隐性资源"——顶尖研究组有完善的模板库，而大多数人还在从零摸索。我们不想看到这种不平等继续。
 
-[**awesome-ai-research-writing**](https://github.com/ChenHaNing/awesome-ai-research-writing) 迈出了第一步：调研了 [**MSRA**](https://www.microsoft.com/en-us/research/lab/microsoft-research-asia-zh-cn/)、[**ByteDance Seed**](https://seed.bytedance.com/zh/)、[**上海 AI Lab**](https://www.shlab.org.cn/) 等顶尖研究机构的研究员，以及**北大**、**中科大**、**上交**的硕博同学，将他们日常使用的写作 prompt 开源出来。
+[**awesome-ai-research-writing**](https://github.com/Leey21/awesome-ai-research-writing) 迈出了第一步：调研了 [**MSRA**](https://www.microsoft.com/en-us/research/lab/microsoft-research-asia-zh-cn/)、[**ByteDance Seed**](https://seed.bytedance.com/zh/)、[**上海 AI Lab**](https://www.shlab.org.cn/) 等顶尖研究机构的研究员，以及**北大**、**中科大**、**上交**的硕博同学，将他们日常使用的写作 prompt 开源出来。
 
 本项目更进一步：将这些零散的 prompt 转化为**结构化的 AI Agent**，采用 [**Agency Agents**](https://github.com/msitarzewski/agency-agents) 格式——可直接加载到 Claude Code、Cursor、Copilot 等 9 种工具中，作为具有身份、工作流、规则和成功指标的持久化专家。
 
@@ -220,7 +220,7 @@ that fundamentally transcends existing methodologies.
 
 ## 🗺️ Prompt 到 Agent 的映射关系
 
-[awesome-ai-research-writing](https://github.com/ChenHaNing/awesome-ai-research-writing) 中 16 个原始 prompt 如何映射为 11 个 Agent：
+[awesome-ai-research-writing](https://github.com/Leey21/awesome-ai-research-writing) 中 16 个原始 prompt 如何映射为 11 个 Agent：
 
 | 原始 Prompt | Agent | 策略 |
 |------------|-------|------|
@@ -263,7 +263,7 @@ vibe: 一句话人格宣言
 ## 🚀 Advanced Capabilities          ← 进阶能力
 ```
 
-来自 [awesome-ai-research-writing](https://github.com/ChenHaNing/awesome-ai-research-writing) 的原始中文 prompt 被**原封不动**地嵌入在每个 Agent 的 **Technical Deliverables** 部分的代码围栏中。
+来自 [awesome-ai-research-writing](https://github.com/Leey21/awesome-ai-research-writing) 的原始中文 prompt 被**原封不动**地嵌入在每个 Agent 的 **Technical Deliverables** 部分的代码围栏中。
 
 ---
 
@@ -294,7 +294,7 @@ vibe: 一句话人格宣言
 
 本项目基于两个开源项目构建：
 
-- **[awesome-ai-research-writing](https://github.com/ChenHaNing/awesome-ai-research-writing)** — 提示词来源。调研了 [MSRA](https://www.microsoft.com/en-us/research/lab/microsoft-research-asia-zh-cn/)、[ByteDance Seed](https://seed.bytedance.com/zh/)、[上海 AI Lab](https://www.shlab.org.cn/)、北京大学、中国科学技术大学、上海交通大学等机构的研究人员，收集并开源了他们日常使用的学术写作 prompt。本项目中所有中文 prompt 均从原项目**原文保留**。
+- **[awesome-ai-research-writing](https://github.com/Leey21/awesome-ai-research-writing)** — 上游提示词来源。调研了 [MSRA](https://www.microsoft.com/en-us/research/lab/microsoft-research-asia-zh-cn/)、[ByteDance Seed](https://seed.bytedance.com/zh/)、[上海 AI Lab](https://www.shlab.org.cn/)、北京大学、中国科学技术大学、上海交通大学等机构的研究人员，收集并开源了他们日常使用的学术写作 prompt。本项目中所有中文 prompt 均从原项目**原文保留**。
 
 - **[The Agency (agency-agents)](https://github.com/msitarzewski/agency-agents)** by [@msitarzewski](https://github.com/msitarzewski) — Agent 格式、设计哲学和多工具集成架构。我们的 Agent 遵循 Agency 标准，完全兼容其转换和安装管线。
 

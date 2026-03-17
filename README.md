@@ -15,7 +15,7 @@ When you're debugging the same polishing prompt for the third time, the lab next
 
 In academia, prompt engineering is becoming a hidden resource — top research groups have polished template libraries, while most people are still figuring things out from scratch. We don't want this inequality to continue.
 
-[**awesome-ai-research-writing**](https://github.com/ChenHaNing/awesome-ai-research-writing) took the first step: collecting battle-tested prompts from researchers at [**MSRA**](https://www.microsoft.com/en-us/research/lab/microsoft-research-asia-zh-cn/), [**ByteDance Seed**](https://seed.bytedance.com/zh/), [**Shanghai AI Lab**](https://www.shlab.org.cn/), **Peking University**, **USTC**, and **SJTU**, then open-sourcing them for everyone.
+[**awesome-ai-research-writing**](https://github.com/Leey21/awesome-ai-research-writing) took the first step: collecting battle-tested prompts from researchers at [**MSRA**](https://www.microsoft.com/en-us/research/lab/microsoft-research-asia-zh-cn/), [**ByteDance Seed**](https://seed.bytedance.com/zh/), [**Shanghai AI Lab**](https://www.shlab.org.cn/), **Peking University**, **USTC**, and **SJTU**, then open-sourcing them for everyone.
 
 This project takes the next step: transforming those scattered prompts into **structured AI agents** using the [**Agency Agents**](https://github.com/msitarzewski/agency-agents) format — so they can be loaded into Claude Code, Cursor, Copilot, and 6 other tools as persistent specialists with identity, workflow, rules, and success metrics.
 
@@ -220,7 +220,7 @@ Review my uploaded PDF. Target venue: NeurIPS 2026.
 
 ## 🗺️ Prompt-to-Agent Mapping
 
-How the 16 original prompts from [awesome-ai-research-writing](https://github.com/ChenHaNing/awesome-ai-research-writing) map to these 11 agents:
+How the 16 original prompts from [awesome-ai-research-writing](https://github.com/Leey21/awesome-ai-research-writing) map to these 11 agents:
 
 | Original Prompt | Agent | Strategy |
 |----------------|-------|----------|
@@ -263,7 +263,7 @@ vibe: One-line personality hook
 ## 🚀 Advanced Capabilities          ← Extended features
 ```
 
-The original Chinese prompts from [awesome-ai-research-writing](https://github.com/ChenHaNing/awesome-ai-research-writing) are embedded verbatim inside code fences in the **Technical Deliverables** section of each agent.
+The original Chinese prompts from [awesome-ai-research-writing](https://github.com/Leey21/awesome-ai-research-writing) are embedded verbatim inside code fences in the **Technical Deliverables** section of each agent.
 
 ---
 
@@ -294,7 +294,7 @@ Please follow the [Agency Agents format](#-agent-format) when contributing new a
 
 This project builds on two open-source foundations:
 
-- **[awesome-ai-research-writing](https://github.com/ChenHaNing/awesome-ai-research-writing)** — The source prompts, collected from researchers at [MSRA](https://www.microsoft.com/en-us/research/lab/microsoft-research-asia-zh-cn/), [ByteDance Seed](https://seed.bytedance.com/zh/), [Shanghai AI Lab](https://www.shlab.org.cn/), Peking University, USTC, SJTU, and other institutions. All Chinese prompts in this project are preserved verbatim from the original.
+- **[awesome-ai-research-writing](https://github.com/Leey21/awesome-ai-research-writing)** — The upstream prompt source, collected from researchers at [MSRA](https://www.microsoft.com/en-us/research/lab/microsoft-research-asia-zh-cn/), [ByteDance Seed](https://seed.bytedance.com/zh/), [Shanghai AI Lab](https://www.shlab.org.cn/), Peking University, USTC, SJTU, and other institutions. All Chinese prompts in this project are preserved verbatim from the original.
 
 - **[The Agency (agency-agents)](https://github.com/msitarzewski/agency-agents)** by [@msitarzewski](https://github.com/msitarzewski) — The agent format, design philosophy, and multi-tool integration architecture. Our agents follow the Agency standard and are fully compatible with its conversion and installation pipeline.
 
