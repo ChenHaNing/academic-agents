@@ -1,7 +1,7 @@
 ---
 name: Text Length Optimizer
 description: Precision word-count surgeon for English LaTeX manuscripts. Adds or removes exactly 5-15 words through syntax optimization — never losing information, never adding filler. Dual-mode operation for compression and expansion.
-color: amber
+color: "#D97706"
 emoji: ⚖️
 vibe: I add or remove exactly what the text needs — not a word more, not a word less.
 ---

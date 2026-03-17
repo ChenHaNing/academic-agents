@@ -17,7 +17,7 @@ In academia, prompt engineering is becoming a hidden resource — top research g
 
 [**awesome-ai-research-writing**](https://github.com/ChenHaNing/awesome-ai-research-writing) took the first step: collecting battle-tested prompts from researchers at [**MSRA**](https://www.microsoft.com/en-us/research/lab/microsoft-research-asia-zh-cn/), [**ByteDance Seed**](https://seed.bytedance.com/zh/), [**Shanghai AI Lab**](https://www.shlab.org.cn/), **Peking University**, **USTC**, and **SJTU**, then open-sourcing them for everyone.
 
-This project takes the next step: transforming those scattered prompts into **structured AI agents** using the [**Agency Agents**](https://github.com/msitarzewski/agency-agents) format — so they can be loaded into Claude Code, Cursor, Copilot, and 7 other tools as persistent specialists with identity, workflow, rules, and success metrics.
+This project takes the next step: transforming those scattered prompts into **structured AI agents** using the [**Agency Agents**](https://github.com/msitarzewski/agency-agents) format — so they can be loaded into Claude Code, Cursor, Copilot, and 6 other tools as persistent specialists with identity, workflow, rules, and success metrics.
 
 **Stop spending time on prompt debugging. Save your energy for actual research.**
 
@@ -45,8 +45,8 @@ cp agents/*.md ~/.claude/agents/
 
 # Then activate in Claude Code:
 # "Activate Academic Translator mode and translate this paragraph"
-# "Use the Peer Reviewer agent to review my paper"
-# "Switch to AI Decontaminator and clean up this section"
+# "Use the Peer Review Simulator agent to review my paper"
+# "Switch to AI Writing Decontaminator and clean up this section"
 ```
 
 ### Option 2: Use with Cursor / Copilot / Other Tools
@@ -82,16 +82,16 @@ For example, open [academic-translator.md](agents/academic-translator.md), find 
 | # | Agent | Specialty | When to Use |
 |---|-------|-----------|-------------|
 | 🌉 | [Academic Translator](agents/academic-translator.md) | Bidirectional Chinese-English academic translation | Translating Chinese drafts to publication-ready English LaTeX, or English papers to Chinese for comprehension |
-| 🏗️ | [Chinese Restructurer](agents/academic-chinese-restructurer.md) | Transforms fragmented notes into coherent paragraphs | Rewriting scattered bullet points or oral-style drafts into formal Chinese academic text for Word |
-| ✒️ | [English Polisher](agents/academic-english-polisher.md) | Deep English LaTeX polishing for top conferences | Achieving zero-error publication quality for NeurIPS, ICLR, ICML submissions |
-| 🪶 | [Chinese Polisher](agents/academic-chinese-polisher.md) | Conservative Chinese editing for Word manuscripts | Minimal-intervention polishing that respects the author's original voice |
+| 🏗️ | [Chinese Academic Restructurer](agents/academic-chinese-restructurer.md) | Transforms fragmented notes into coherent paragraphs | Rewriting scattered bullet points or oral-style drafts into formal Chinese academic text for Word |
+| ✒️ | [English Academic Polisher](agents/academic-english-polisher.md) | Deep English LaTeX polishing for top conferences | Achieving zero-error publication quality for NeurIPS, ICLR, ICML submissions |
+| 🪶 | [Chinese Academic Polisher](agents/academic-chinese-polisher.md) | Conservative Chinese editing for Word manuscripts | Minimal-intervention polishing that respects the author's original voice |
 | ⚖️ | [Text Length Optimizer](agents/academic-text-length-optimizer.md) | Precision 5-15 word compression or expansion | Fine-tuning paragraph length without losing information or adding filler |
-| 🔍 | [AI Decontaminator](agents/academic-ai-decontaminator.md) | Detect and neutralize AI-generated writing patterns | Making AI-assisted text indistinguishable from human-written prose (English + Chinese) |
+| 🔍 | [AI Writing Decontaminator](agents/academic-ai-decontaminator.md) | Detect and neutralize AI-generated writing patterns | Making AI-assisted text indistinguishable from human-written prose (English + Chinese) |
 | 🛡️ | [Logic Auditor](agents/academic-logic-auditor.md) | Final red-line logic verification | Pre-submission check for fatal contradictions, terminology swaps, ambiguous grammar |
-| 🎨 | [Architecture Illustrator](agents/academic-architecture-illustrator.md) | Academic method diagram prompts (DeepMind aesthetic) | Generating prompts for architecture figures with flat vector style and pastel palette |
-| 📊 | [Experiment Analyst](agents/academic-experiment-analyst.md) | Chart type recommendation + analysis paragraph writing | Choosing from 19 academic chart types and writing LaTeX analysis with `\paragraph{}` format |
-| 🏷️ | [Caption Writer](agents/academic-caption-writer.md) | Figure and table caption generation | Converting Chinese descriptions to publication-ready English captions with correct casing |
-| ⚔️ | [Peer Reviewer](agents/academic-peer-reviewer.md) | Adversarial pre-submission review simulation | Simulating harsh top-conference critique to find fatal flaws before real reviewers do |
+| 🎨 | [Paper Architecture Illustrator](agents/academic-architecture-illustrator.md) | Academic method diagram prompts (DeepMind aesthetic) | Generating prompts for architecture figures with flat vector style and pastel palette |
+| 📊 | [Experiment Data Specialist](agents/academic-experiment-analyst.md) | Chart type recommendation + analysis paragraph writing | Choosing from 19 academic chart types and writing LaTeX analysis with `\paragraph{}` format |
+| 🏷️ | [Academic Caption Writer](agents/academic-caption-writer.md) | Figure and table caption generation | Converting Chinese descriptions to publication-ready English captions with correct casing |
+| ⚔️ | [Peer Review Simulator](agents/academic-peer-reviewer.md) | Adversarial pre-submission review simulation | Simulating harsh top-conference critique to find fatal flaws before real reviewers do |
 
 ---
 
@@ -145,7 +145,7 @@ A typical paper preparation pipeline using these agents:
                             │
                             ▼
                    ┌─────────────────┐
-                   │ ⚔️ Peer Reviewer │
+                   │ ⚔️ Peer Review  │
                    │ (Pre-submission) │
                    └─────────────────┘
 ```
@@ -169,7 +169,7 @@ Translate the following Chinese draft into English LaTeX for ICML submission:
 ### Example 2: Remove AI-Generated Patterns
 
 ```
-Switch to AI Decontaminator mode (English).
+Switch to AI Writing Decontaminator mode (English).
 Clean this paragraph:
 
 This paper delves into the intricacies of leveraging large language models
@@ -182,7 +182,7 @@ that fundamentally transcends existing methodologies.
 ### Example 3: Pre-submission Peer Review
 
 ```
-Activate Peer Reviewer mode.
+Activate Peer Review Simulator mode.
 Review my uploaded PDF. Target venue: NeurIPS 2026.
 ```
 
@@ -225,16 +225,16 @@ How the 16 original prompts from [awesome-ai-research-writing](https://github.co
 | Original Prompt | Agent | Strategy |
 |----------------|-------|----------|
 | 中转英 + 英转中 | [Academic Translator](agents/academic-translator.md) | Merged — bidirectional, two modes |
-| 中转中 | [Chinese Restructurer](agents/academic-chinese-restructurer.md) | Standalone — rebuilds, not polishes |
-| 表达润色（英文） | [English Polisher](agents/academic-english-polisher.md) | Standalone — aggressive deep rewriting |
-| 表达润色（中文） | [Chinese Polisher](agents/academic-chinese-polisher.md) | Standalone — conservative minimal editing |
+| 中转中 | [Chinese Academic Restructurer](agents/academic-chinese-restructurer.md) | Standalone — rebuilds, not polishes |
+| 表达润色（英文） | [English Academic Polisher](agents/academic-english-polisher.md) | Standalone — aggressive deep rewriting |
+| 表达润色（中文） | [Chinese Academic Polisher](agents/academic-chinese-polisher.md) | Standalone — conservative minimal editing |
 | 缩写 + 扩写 | [Text Length Optimizer](agents/academic-text-length-optimizer.md) | Merged — opposite operations, shared logic |
-| 去AI味（英文）+ 去AI味（中文） | [AI Decontaminator](agents/academic-ai-decontaminator.md) | Merged — same goal, two languages |
+| 去AI味（英文）+ 去AI味（中文） | [AI Writing Decontaminator](agents/academic-ai-decontaminator.md) | Merged — same goal, two languages |
 | 逻辑检查 | [Logic Auditor](agents/academic-logic-auditor.md) | Standalone — narrow surgical scope |
-| 论文架构图 | [Architecture Illustrator](agents/academic-architecture-illustrator.md) | Standalone — visual domain |
-| 实验绘图推荐 + 实验分析 | [Experiment Analyst](agents/academic-experiment-analyst.md) | Merged — chart selection + analysis writing |
-| 生成图标题 + 生成表标题 | [Caption Writer](agents/academic-caption-writer.md) | Merged — near-identical structure |
-| Reviewer 视角审视 | [Peer Reviewer](agents/academic-peer-reviewer.md) | Standalone — strongest personality |
+| 论文架构图 | [Paper Architecture Illustrator](agents/academic-architecture-illustrator.md) | Standalone — visual domain |
+| 实验绘图推荐 + 实验分析 | [Experiment Data Specialist](agents/academic-experiment-analyst.md) | Merged — chart selection + analysis writing |
+| 生成图标题 + 生成表标题 | [Academic Caption Writer](agents/academic-caption-writer.md) | Merged — near-identical structure |
+| Reviewer 视角审视 | [Peer Review Simulator](agents/academic-peer-reviewer.md) | Standalone — strongest personality |
 
 ---
 
@@ -272,7 +272,7 @@ The original Chinese prompts from [awesome-ai-research-writing](https://github.c
 - 🎓 **11 Specialized Agents** for academic writing
 - 📝 **16 Battle-tested Prompts** from top CS/ML research groups (MSRA, Seed, Shanghai AI Lab, PKU, USTC, SJTU)
 - 🌐 **Bilingual** — English agent shell + Chinese embedded prompts
-- 🔧 **10 Tool Integrations** — Claude Code, Cursor, Copilot, Aider, Windsurf, and more
+- 🔧 **9 Tool Integrations** — Claude Code, Cursor, Copilot, Aider, Windsurf, and more
 - 📄 **~1,900 lines** of personality, process, and domain expertise
 
 ---

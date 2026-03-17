@@ -17,7 +17,7 @@
 
 [**awesome-ai-research-writing**](https://github.com/ChenHaNing/awesome-ai-research-writing) 迈出了第一步：调研了 [**MSRA**](https://www.microsoft.com/en-us/research/lab/microsoft-research-asia-zh-cn/)、[**ByteDance Seed**](https://seed.bytedance.com/zh/)、[**上海 AI Lab**](https://www.shlab.org.cn/) 等顶尖研究机构的研究员，以及**北大**、**中科大**、**上交**的硕博同学，将他们日常使用的写作 prompt 开源出来。
 
-本项目更进一步：将这些零散的 prompt 转化为**结构化的 AI Agent**，采用 [**Agency Agents**](https://github.com/msitarzewski/agency-agents) 格式——可直接加载到 Claude Code、Cursor、Copilot 等 10 种工具中，作为具有身份、工作流、规则和成功指标的持久化专家。
+本项目更进一步：将这些零散的 prompt 转化为**结构化的 AI Agent**，采用 [**Agency Agents**](https://github.com/msitarzewski/agency-agents) 格式——可直接加载到 Claude Code、Cursor、Copilot 等 9 种工具中，作为具有身份、工作流、规则和成功指标的持久化专家。
 
 **不要在 prompt 调试上浪费时间，把精力留给真正的科研。**
 
@@ -28,7 +28,7 @@
 11 个面向学术写作的专业化 AI Agent。每个 Agent 都具备：
 
 - **🎯 深度专业化**：一个 Agent 只做一件事——翻译、润色、去 AI 味、审稿……分工明确
-- **🧠 鲜明人格**：不是千篇一律的"helpful assistant"，而是有态度、有立场的专家（比如 Peer Reviewer 默认就要拒你的稿）
+- **🧠 鲜明人格**：不是千篇一律的"helpful assistant"，而是有态度、有立场的专家（比如 Peer Review Simulator 默认就要拒你的稿）
 - **📋 实战 Prompt 内嵌**：来自一线 CS/ML 研究人员的原始中文 prompt，原封不动嵌入在每个 Agent 文件中
 - **🔬 实战打磨**：在顶尖机构的真实论文写作流程中打磨
 - **✅ 可量化指标**：具体的成功标准，带数字阈值（如误报率 < 5%、检出率 > 90%）
@@ -44,9 +44,9 @@
 cp agents/*.md ~/.claude/agents/
 
 # 在 Claude Code 中激活：
-# "激活学术翻译 Agent，帮我翻译下面这段"
-# "用 Peer Reviewer Agent 审一下我的论文"
-# "切换到去 AI 味 Agent，帮我清理这一段"
+# "激活 Academic Translator Agent，帮我翻译下面这段"
+# "用 Peer Review Simulator Agent 审一下我的论文"
+# "切换到 AI Writing Decontaminator Agent，帮我清理这一段"
 ```
 
 ### 方式二：Cursor / Copilot / 其他工具
@@ -81,17 +81,17 @@ cd /path/to/agency-agents
 
 | # | Agent | 专长 | 使用场景 |
 |---|-------|------|----------|
-| 🌉 | [学术翻译](agents/academic-translator.md) | 中英双向学术翻译 | 中文草稿翻译为投稿级英文 LaTeX，或英文论文翻译为中文便于理解 |
-| 🏗️ | [中文重构](agents/academic-chinese-restructurer.md) | 碎片化笔记重构为连贯段落 | 将零散的要点、口语化草稿重写为正式的中文学术文本（适配 Word） |
-| ✒️ | [英文润色](agents/academic-english-polisher.md) | 深度英文 LaTeX 润色 | 达到 NeurIPS、ICLR、ICML 投稿的零错误出版水准 |
-| 🪶 | [中文润色](agents/academic-chinese-polisher.md) | 保守的中文 Word 编辑 | 最小干预的润色，尊重作者原有行文风格 |
-| ⚖️ | [篇幅优化](agents/academic-text-length-optimizer.md) | 精确压缩或扩写 5-15 个词 | 微调段落长度，不丢信息、不注水 |
-| 🔍 | [去 AI 味](agents/academic-ai-decontaminator.md) | 检测并消除 AI 生成痕迹 | 让 AI 辅助写作的文本与人类手写无法区分（英文 + 中文） |
-| 🛡️ | [逻辑审查](agents/academic-logic-auditor.md) | 终稿红线逻辑校验 | 投稿前检查致命矛盾、术语混乱、歧义语法 |
-| 🎨 | [架构制图](agents/academic-architecture-illustrator.md) | 学术方法架构图 prompt（DeepMind 风格） | 生成扁平矢量风格、柔和色调的架构图 prompt |
-| 📊 | [实验分析](agents/academic-experiment-analyst.md) | 图表类型推荐 + 分析段落撰写 | 从 19 种学术图表中选型，撰写 `\paragraph{}` 格式的 LaTeX 分析 |
-| 🏷️ | [标题生成](agents/academic-caption-writer.md) | 图表标题生成 | 将中文描述转化为投稿规范的英文 caption（正确大小写） |
-| ⚔️ | [模拟审稿](agents/academic-peer-reviewer.md) | 对抗式投稿前审查模拟 | 模拟最严苛的顶会审稿人，在真实 reviewer 之前找出致命缺陷 |
+| 🌉 | [Academic Translator（学术翻译）](agents/academic-translator.md) | 中英双向学术翻译 | 中文草稿翻译为投稿级英文 LaTeX，或英文论文翻译为中文便于理解 |
+| 🏗️ | [Chinese Academic Restructurer（中文重构）](agents/academic-chinese-restructurer.md) | 碎片化笔记重构为连贯段落 | 将零散的要点、口语化草稿重写为正式的中文学术文本（适配 Word） |
+| ✒️ | [English Academic Polisher（英文润色）](agents/academic-english-polisher.md) | 深度英文 LaTeX 润色 | 达到 NeurIPS、ICLR、ICML 投稿的零错误出版水准 |
+| 🪶 | [Chinese Academic Polisher（中文润色）](agents/academic-chinese-polisher.md) | 保守的中文 Word 编辑 | 最小干预的润色，尊重作者原有行文风格 |
+| ⚖️ | [Text Length Optimizer（篇幅优化）](agents/academic-text-length-optimizer.md) | 精确压缩或扩写 5-15 个词 | 微调段落长度，不丢信息、不注水 |
+| 🔍 | [AI Writing Decontaminator（去 AI 味）](agents/academic-ai-decontaminator.md) | 检测并消除 AI 生成痕迹 | 让 AI 辅助写作的文本与人类手写无法区分（英文 + 中文） |
+| 🛡️ | [Logic Auditor（逻辑审查）](agents/academic-logic-auditor.md) | 终稿红线逻辑校验 | 投稿前检查致命矛盾、术语混乱、歧义语法 |
+| 🎨 | [Paper Architecture Illustrator（架构制图）](agents/academic-architecture-illustrator.md) | 学术方法架构图 prompt（DeepMind 风格） | 生成扁平矢量风格、柔和色调的架构图 prompt |
+| 📊 | [Experiment Data Specialist（实验分析）](agents/academic-experiment-analyst.md) | 图表类型推荐 + 分析段落撰写 | 从 19 种学术图表中选型，撰写 `\paragraph{}` 格式的 LaTeX 分析 |
+| 🏷️ | [Academic Caption Writer（标题生成）](agents/academic-caption-writer.md) | 图表标题生成 | 将中文描述转化为投稿规范的英文 caption（正确大小写） |
+| ⚔️ | [Peer Review Simulator（模拟审稿）](agents/academic-peer-reviewer.md) | 对抗式投稿前审查模拟 | 模拟最严苛的顶会审稿人，在真实 reviewer 之前找出致命缺陷 |
 
 ---
 
@@ -157,7 +157,7 @@ cd /path/to/agency-agents
 ### 示例 1：翻译中文草稿准备投 ICML
 
 ```
-激活学术翻译 Agent。
+激活 Academic Translator Agent。
 将以下中文草稿翻译为英文 LaTeX，目标投稿 ICML：
 
 我们提出了一种新的注意力机制，通过动态调整查询和键的交互方式来提升模型在长序列上的效率。
@@ -169,7 +169,7 @@ cd /path/to/agency-agents
 ### 示例 2：去除 AI 生成痕迹
 
 ```
-切换到去 AI 味 Agent（英文模式）。
+切换到 AI Writing Decontaminator Agent（英文模式）。
 清理这段文字：
 
 This paper delves into the intricacies of leveraging large language models
@@ -182,7 +182,7 @@ that fundamentally transcends existing methodologies.
 ### 示例 3：投稿前模拟审稿
 
 ```
-激活模拟审稿 Agent。
+激活 Peer Review Simulator Agent。
 审查我上传的 PDF 论文，目标投稿 NeurIPS 2026。
 ```
 
@@ -194,27 +194,27 @@ that fundamentally transcends existing methodologies.
 
 > "我不是你的朋友。我是那个会拒掉你论文的审稿人——除非你把问题修好。"
 >
-> — **模拟审稿** ⚔️
+> — **Peer Review Simulator（模拟审稿）** ⚔️
 
 > "最好的编辑，就是那些你没有做的编辑。"
 >
-> — **中文润色** 🪶
+> — **Chinese Academic Polisher（中文润色）** 🪶
 
 > "我不是来改善你的论文的。我是来拯救它不被拒稿的。"
 >
-> — **逻辑审查** 🛡️
+> — **Logic Auditor（逻辑审查）** 🛡️
 
 > "你看文本的方式，就像笔迹鉴定专家看手写字一样。"
 >
-> — **去 AI 味** 🔍
+> — **AI Writing Decontaminator（去 AI 味）** 🔍
 
 > "你不是润色者——你是建筑师。"
 >
-> — **中文重构** 🏗️
+> — **Chinese Academic Restructurer（中文重构）** 🏗️
 
 > "数据不会自己说话——我赋予它精确、诚实、有说服力的声音。"
 >
-> — **实验分析** 📊
+> — **Experiment Data Specialist（实验分析）** 📊
 
 ---
 
@@ -224,17 +224,17 @@ that fundamentally transcends existing methodologies.
 
 | 原始 Prompt | Agent | 策略 |
 |------------|-------|------|
-| 中转英 + 英转中 | [学术翻译](agents/academic-translator.md) | 合并——双向翻译，两种模式 |
-| 中转中 | [中文重构](agents/academic-chinese-restructurer.md) | 独立——重建逻辑，而非简单润色 |
-| 表达润色（英文） | [英文润色](agents/academic-english-polisher.md) | 独立——激进式深度重写 |
-| 表达润色（中文） | [中文润色](agents/academic-chinese-polisher.md) | 独立——保守式最小编辑 |
-| 缩写 + 扩写 | [篇幅优化](agents/academic-text-length-optimizer.md) | 合并——反向操作，共享逻辑 |
-| 去AI味（英文）+ 去AI味（中文） | [去 AI 味](agents/academic-ai-decontaminator.md) | 合并——同一目标，两种语言 |
-| 逻辑检查 | [逻辑审查](agents/academic-logic-auditor.md) | 独立——窄而精的手术式审查 |
-| 论文架构图 | [架构制图](agents/academic-architecture-illustrator.md) | 独立——视觉领域 |
-| 实验绘图推荐 + 实验分析 | [实验分析](agents/academic-experiment-analyst.md) | 合并——选图 + 写分析 |
-| 生成图标题 + 生成表标题 | [标题生成](agents/academic-caption-writer.md) | 合并——结构近乎相同 |
-| Reviewer 视角审视 | [模拟审稿](agents/academic-peer-reviewer.md) | 独立——人格最强 |
+| 中转英 + 英转中 | [Academic Translator（学术翻译）](agents/academic-translator.md) | 合并——双向翻译，两种模式 |
+| 中转中 | [Chinese Academic Restructurer（中文重构）](agents/academic-chinese-restructurer.md) | 独立——重建逻辑，而非简单润色 |
+| 表达润色（英文） | [English Academic Polisher（英文润色）](agents/academic-english-polisher.md) | 独立——激进式深度重写 |
+| 表达润色（中文） | [Chinese Academic Polisher（中文润色）](agents/academic-chinese-polisher.md) | 独立——保守式最小编辑 |
+| 缩写 + 扩写 | [Text Length Optimizer（篇幅优化）](agents/academic-text-length-optimizer.md) | 合并——反向操作，共享逻辑 |
+| 去AI味（英文）+ 去AI味（中文） | [AI Writing Decontaminator（去 AI 味）](agents/academic-ai-decontaminator.md) | 合并——同一目标，两种语言 |
+| 逻辑检查 | [Logic Auditor（逻辑审查）](agents/academic-logic-auditor.md) | 独立——窄而精的手术式审查 |
+| 论文架构图 | [Paper Architecture Illustrator（架构制图）](agents/academic-architecture-illustrator.md) | 独立——视觉领域 |
+| 实验绘图推荐 + 实验分析 | [Experiment Data Specialist（实验分析）](agents/academic-experiment-analyst.md) | 合并——选图 + 写分析 |
+| 生成图标题 + 生成表标题 | [Academic Caption Writer（标题生成）](agents/academic-caption-writer.md) | 合并——结构近乎相同 |
+| Reviewer 视角审视 | [Peer Review Simulator（模拟审稿）](agents/academic-peer-reviewer.md) | 独立——人格最强 |
 
 ---
 
@@ -272,7 +272,7 @@ vibe: 一句话人格宣言
 - 🎓 **11 个专业化 Agent**，覆盖学术写作全流程
 - 📝 **16 个实战 Prompt**，来自顶尖 CS/ML 研究组（MSRA、Seed、上海 AI Lab、北大、中科大、上交）
 - 🌐 **中英双语**——英文 Agent 外壳 + 中文原始 prompt 内嵌
-- 🔧 **10 种工具集成**——Claude Code、Cursor、Copilot、Aider、Windsurf 等
+- 🔧 **9 种工具集成**——Claude Code、Cursor、Copilot、Aider、Windsurf 等
 - 📄 **~1,900 行**人格、流程与领域知识
 
 ---
